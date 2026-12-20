@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06150c">
+
+<title>Sumit Toss Analyst | Cricket Analysis</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100svh;
+    background:
+    radial-gradient(circle at 50% 0%, #174d2c 0%, transparent 48%),
+    linear-gradient(145deg,#020a05,#071c10,#020804);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-family:'Inter',sans-serif;
+    color:white;
+    overflow:hidden;
+    padding:14px;
+}
+
+body:before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(circle at 10% 80%,rgba(35,255,112,.10),transparent 35%),
+    radial-gradient(circle at 90% 20%,rgba(255,196,55,.12),transparent 35%);
+    pointer-events:none;
+}
+
+.card{
+    width:100%;
+    max-width:390px;
+    position:relative;
+    padding:20px 19px 15px;
+
+    background:
+    linear-gradient(145deg,rgba(17,51,29,.97),rgba(3,17,9,.98));
+
+    border:1px solid rgba(255,207,91,.65);
+    border-radius:23px;
+
+    box-shadow:
+    0 0 15px rgba(255,196,55,.16),
+    0 0 45px rgba(31,255,104,.12),
+    inset 0 0 25px rgba(255,255,255,.025);
+
+    text-align:center;
+    overflow:hidden;
+}
+
+.card:before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:50%;
+    height:100%;
+
+    background:linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.055),
+    transparent
+    );
+
+    transform:skewX(-20deg);
+    animation:shine 5s infinite;
+}
+
+@keyframes shine{
+    0%{left:-100%;}
+    35%,100%{left:150%;}
+}
+
+.top-label{
+    display:inline-block;
+    font-family:'Orbitron',sans-serif;
+    font-size:9px;
+    letter-spacing:2px;
+    font-weight:800;
+
+    color:#ffe39a;
+    border:1px solid rgba(255,205,85,.5);
+    padding:7px 13px;
+    border-radius:30px;
+
+    background:rgba(255,194,51,.08);
+    box-shadow:0 0 15px rgba(255,190,40,.12);
+
+    margin-bottom:13px;
+}
+
+.logo-box{
+    width:88px;
+    height:88px;
+    margin:0 auto 12px;
+
+    border-radius:50%;
+    padding:3px;
+
+    background:linear-gradient(135deg,#fff0a5,#d79b24,#ffe99a);
+
+    box-shadow:
+    0 0 15px rgba(255,207,73,.6),
+    0 0 35px rgba(255,197,40,.25);
+
+    animation:logoGlow 3s infinite alternate;
+}
+
+.logo-box img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:50%;
+    border:3px solid #092114;
+}
+
+@keyframes logoGlow{
+    from{box-shadow:0 0 12px #d9a52f;}
+    to{box-shadow:0 0 30px #ffe17a,0 0 45px rgba(255,196,45,.3);}
+}
+
+h1{
+    font-family:'Orbitron',sans-serif;
+    font-size:clamp(21px,6vw,27px);
+    line-height:1.2;
+    font-weight:900;
+    letter-spacing:-1px;
+
+    background:linear-gradient(
+    180deg,
+    #fff8d5 0%,
+    #ffdb65 35%,
+    #d99a19 75%,
+    #fff0a6 100%
+    );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+    filter:drop-shadow(0 2px 10px rgba(255,192,47,.25));
+}
+
+.subtitle{
+    margin-top:7px;
+    color:#b7d7bd;
+    font-family:'Rajdhani',sans-serif;
+    font-weight:700;
+    font-size:14px;
+    letter-spacing:2px;
+}
+
+.divider{
+    height:1px;
+    margin:16px 0;
+    background:linear-gradient(90deg,transparent,#e8bd51,transparent);
+}
+
+.section-title{
+    font-family:'Orbitron',sans-serif;
+    font-size:10px;
+    color:#ffdc79;
+    letter-spacing:2px;
+    margin-bottom:11px;
+}
+
+.features{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:9px;
+}
+
+.feature{
+    display:flex;
+    align-items:center;
+    text-align:left;
+    gap:9px;
+
+    padding:11px 9px;
+
+    background:linear-gradient(
+    120deg,
+    rgba(38,103,55,.38),
+    rgba(12,38,21,.65)
+    );
+
+    border:1px solid rgba(103,204,111,.28);
+    border-radius:12px;
+
+    box-shadow:inset 0 0 12px rgba(80,255,125,.035);
+}
+
+.icon{
+    font-size:20px;
+    filter:drop-shadow(0 0 5px rgba(255,203,75,.5));
+}
+
+.feature-text{
+    font-family:'Rajdhani',sans-serif;
+    font-weight:800;
+    font-size:13px;
+    line-height:1.15;
+    color:#f4f5dd;
+}
+
+.feature-text small{
+    display:block;
+    font-family:'Inter',sans-serif;
+    font-size:8px;
+    font-weight:500;
+    color:#a9c8ae;
+    margin-top:3px;
+}
+
+.notice{
+    margin-top:13px;
+    color:#d0dfce;
+    font-size:10px;
+    line-height:1.5;
+}
+
+.join-btn{
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:9px;
+
+    width:100%;
+    margin-top:17px;
+    padding:16px 12px;
+
+    border:none;
+    border-radius:13px;
+
+    background:linear-gradient(
+    110deg,
+    #c68b13,
+    #ffe68a,
+    #d49a1e,
+    #ffdf70
+    );
+
+    color:#10200e;
+
+    font-family:'Orbitron',sans-serif;
+    font-size:13px;
+    font-weight:900;
+    letter-spacing:1px;
+
+    cursor:pointer;
+
+    box-shadow:
+    0 0 15px rgba(255,197,55,.55),
+    0 0 30px rgba(255,196,45,.2),
+    inset 0 1px 2px white;
+
+    animation:buttonGlow 2s infinite alternate;
+}
+
+@keyframes buttonGlow{
+    from{transform:scale(1);box-shadow:0 0 12px rgba(255,196,45,.4);}
+    to{transform:scale(1.015);box-shadow:0 0 27px rgba(255,196,45,.7);}
+}
+
+.join-btn:active{
+    transform:scale(.97);
+}
+
+.telegram-icon{
+    font-size:20px;
+}
+
+.footer{
+    margin-top:13px;
+    font-size:9px;
+    color:#819b85;
+    letter-spacing:1px;
+}
+
+.footer span{
+    color:#e4bd5c;
+    font-weight:800;
+}
+
+@media(max-height:650px){
+    .card{
+        padding:13px 16px 11px;
+    }
+    .logo-box{
+        width:68px;
+        height:68px;
+        margin-bottom:8px;
+    }
+    .divider{
+        margin:11px 0;
+    }
+    .feature{
+        padding:8px;
+    }
+    .join-btn{
+        margin-top:12px;
+        padding:13px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="top-label">
+        ✦ PREMIUM CRICKET ANALYSIS ✦
+    </div>
+
+    <div class="logo-box">
+        <img src="logo.png" alt="Sumit Toss Analyst Logo">
+    </div>
+
+    <h1>SUMIT TOSS ANALYST</h1>
+
+    <div class="subtitle">
+        CRICKET • MATCH • TOSS INSIGHTS
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section-title">
+        ✦ ANALYSIS HIGHLIGHTS ✦
+    </div>
+
+    <div class="features">
+
+        <div class="feature">
+            <div class="icon">🏏</div>
+            <div class="feature-text">
+                MATCH ANALYSIS
+                <small>Detailed Match Insights</small>
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="icon">🪙</div>
+            <div class="feature-text">
+                TOSS ANALYSIS
+                <small>Pre-Match Reports</small>
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="icon">📊</div>
+            <div class="feature-text">
+                SESSION REPORTS
+                <small>Match Situation Updates</small>
+            </div>
+        </div>
+
+        <div class="feature">
+            <div class="icon">🔍</div>
+            <div class="feature-text">
+                TEAM INSIGHTS
+                <small>Form & Performance</small>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="notice">
+        Explore cricket analysis, match insights and informational reports.
+        <br>
+        All sports involve uncertainty. No guaranteed outcomes.
+    </div>
+
+    <button class="join-btn" id="joinTelegram">
+        <span class="telegram-icon">➤</span>
+        JOIN TELEGRAM CHANNEL
+    </button>
+
+    <div class="footer">
+        POWERED BY <span>MAHADEV GROWTH STUDIO</span>
+        <br>
+        Ads managed by Mahadev Growth Studio
+    </div>
+
+</div>
+
+<script>
+
+document.getElementById("joinTelegram").addEventListener("click",function(){
+
+    window.open(
+        "https://t.me/+b4MlHj9oiYg1ZjFl",
+        "_blank",
+        "noopener,noreferrer"
+    );
+
+});
+
+</script>
+
+</body>
+</html>
